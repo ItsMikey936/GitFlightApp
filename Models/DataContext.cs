@@ -48,8 +48,12 @@ namespace Proyecto1.Models
 
             modelBuilder.Entity<User>()
                 .HasKey(C => C.UserId);
-
             modelBuilder.Entity<User>().Property(u => u.UserName).IsRequired();
+
+            modelBuilder.Entity<Connection>()
+                .HasOne(fc => fc.CreatedBy)
+                .WithMany(c => c.Connections)
+                .HasForeignKey(fc => fc.CreatedById);
         }
     }
 }
