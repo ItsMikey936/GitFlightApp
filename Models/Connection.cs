@@ -13,6 +13,10 @@ namespace Proyecto1.Models
         public string DepartureCity { get; set; } = string.Empty;
         public string ArrivalCity { get; set; } = string.Empty;
 
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public string Description { get; set; } = string.Empty;
+
         public ICollection<FlightConnection> FlightConnections { get; set; } = [];
     }
 }
