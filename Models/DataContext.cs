@@ -17,6 +17,7 @@ namespace Proyecto1.Models
         public DbSet<Flight> Flights { get; set; }
         public DbSet<Connection> Connections { get; set; }
         public DbSet<FlightConnection> FlightConnections { get; set; }
+        public DbSet<User> Users { get; set; }
 
         /// <summary>
         /// Overrided method to configure the model
@@ -44,6 +45,15 @@ namespace Proyecto1.Models
                 .HasOne(fc => fc.Connection)
                 .WithMany(c => c.FlightConnections)
                 .HasForeignKey(fc => fc.ConnectionId);
+
+            modelBuilder.Entity<User>()
+                .HasKey(C => C.UserId);
+            modelBuilder.Entity<User>().Property(u => u.UserName).IsRequired();
+
+            modelBuilder.Entity<Connection>()
+                .HasOne(fc => fc.CreatedBy)
+                .WithMany(c => c.Connections)
+                .HasForeignKey(fc => fc.CreatedById);
         }
     }
 }
